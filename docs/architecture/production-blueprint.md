@@ -189,19 +189,18 @@ The web application communicates only through public APIs.
 
 ## 6. Repository ownership
 
-Repositories:
+The `urlshortner` monorepo contains platform infrastructure and independently deployable services under `services/`:
 
-- `urlshortner`: infrastructure, documentation and load tests
-- `urlshortener-gateway`: API Gateway
-- `urlshortener-identity-service`: Identity Service
-- `urlshortener-link-service`: Link Management Service
-- `urlshortener-redirect-service`: Redirect Service
-- `urlshortener-redirect-projector`: Redirect Projection Worker
-- `urlshortener-analytics-worker`: Analytics Worker
-- `urlshortener-analytics-api`: Analytics Query Service
-- `urlshortener-web`: Next.js application
+- `services/gateway`: API Gateway
+- `services/identity-service`: Identity Service
+- `services/link-service`: Link Management Service
+- `services/redirect-service`: Redirect Service
+- `services/redirect-projector`: Redirect Projection Worker
+- `services/analytics-worker`: Analytics Worker
+- `services/analytics-api`: Analytics Query Service
+- `services/web`: Next.js application
 
-Every repository must contain:
+Every deployable service directory must contain:
 
 - README
 - Dockerfile
@@ -211,7 +210,7 @@ Every repository must contain:
 - Metrics endpoint
 - Unit tests
 - Integration tests
-- CI workflow
+- CI configuration or a root workflow scoped to its path
 - API or event contracts
 - Database migrations when applicable
 
